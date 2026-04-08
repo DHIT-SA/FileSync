@@ -1,766 +1,455 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DHIT File Sync</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300..700&display=swap" rel="stylesheet">
-  <style>
-    :root, [data-theme="light"] {
-      --color-bg: #f0f4fc;
-      --color-surface: #ffffff;
-      --color-surface-2: #f6f9ff;
-      --color-surface-offset: #e4ecf8;
-      --color-surface-offset-2: #d8e5f5;
-      --color-surface-dynamic: #c8d8f0;
-      --color-divider: #bfcfe8;
-      --color-border: #b5c7e3;
-      --color-text: #0b1a3d;
-      --color-text-muted: #3d5a8c;
-      --color-text-faint: #8aa5cc;
-      --color-text-inverse: #f0f4fc;
-      --color-primary: #003d8f;
-      --color-primary-hover: #002a6b;
-      --color-primary-active: #001e50;
-      --color-primary-highlight: #ccd9f5;
-      --color-success: #437a22;
-      --color-success-highlight: #d4dfcc;
-      --color-error: #c0392b;
-      --color-error-highlight: #faddda;
-      --color-warning: #964219;
-      --color-warning-highlight: #ddcfc6;
-      --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
-      --radius-xl: 1rem; --radius-full: 9999px;
-      --shadow-sm: 0 1px 2px oklch(0.15 0.05 240 / 0.07);
-      --shadow-md: 0 4px 12px oklch(0.15 0.05 240 / 0.1);
-      --shadow-lg: 0 12px 32px oklch(0.15 0.05 240 / 0.14);
-      --font-body: 'Cairo', sans-serif;
-      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
-      --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
-      --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
-      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
-      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
-      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
-      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
-      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    [data-theme="dark"] {
-      --color-bg: #070f22;
-      --color-surface: #0b1830;
-      --color-surface-2: #0e1e3a;
-      --color-surface-offset: #122548;
-      --color-surface-offset-2: #162c55;
-      --color-surface-dynamic: #1c3566;
-      --color-divider: #1a2f58;
-      --color-border: #223870;
-      --color-text: #ccd8f2;
-      --color-text-muted: #6a8bbf;
-      --color-text-faint: #344f80;
-      --color-text-inverse: #0b1830;
-      --color-primary: #4d8ff0;
-      --color-primary-hover: #2a75e8;
-      --color-primary-active: #1060d0;
-      --color-primary-highlight: #162550;
-      --color-success: #6daa45;
-      --color-success-highlight: #162510;
-      --color-error: #e55a4e;
-      --color-error-highlight: #350d0d;
-      --color-warning: #bb653b;
-      --color-warning-highlight: #381810;
-      --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.4);
-      --shadow-md: 0 4px 14px oklch(0 0 0 / 0.5);
-      --shadow-lg: 0 12px 36px oklch(0 0 0 / 0.6);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
-    body {
-      min-height: 100dvh;
-      font-family: var(--font-body);
-      font-size: var(--text-base);
-      color: var(--color-text);
-      background: var(--color-bg);
-      display: flex;
-      flex-direction: column;
-      transition: background var(--transition), color var(--transition);
-    }
-    img, svg { display: block; }
-    input, button, textarea, select { font: inherit; color: inherit; }
-    h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
-    button { cursor: pointer; background: none; border: none; }
-    a, button, input, [role="button"] {
-      transition: color var(--transition), background var(--transition),
-        border-color var(--transition), box-shadow var(--transition);
-    }
-    :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DHIT File Sync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f0f4fc; --surface:#fff; --surface-2:#f6f9ff; --surface-off:#e4ecf8;
+  --border:#b5c7e3; --divider:#c8d8ee;
+  --text:#0b1a3d; --text-muted:#3d5a8c; --text-faint:#8aa5cc;
+  --primary:#003d8f; --primary-h:#002a6b; --primary-hl:#ccd9f5;
+  --success:#2e7d32; --success-hl:#d8f0d9;
+  --error:#c0392b; --error-hl:#fce8e6;
+  --warning:#7a4200; --warning-hl:#fdebd0;
+  --r-md:.5rem; --r-lg:.75rem; --r-xl:1rem; --r-full:9999px;
+  --shadow-sm:0 1px 3px rgba(20,50,120,.08);
+  --shadow-md:0 4px 14px rgba(20,50,120,.12);
+  --shadow-lg:0 12px 36px rgba(20,50,120,.16);
+  --font:'Cairo',sans-serif; --tr:200ms cubic-bezier(.16,1,.3,1);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#070f22; --surface:#0b1830; --surface-2:#0e1e3a; --surface-off:#122548;
+    --border:#223870; --divider:#1a2f58;
+    --text:#ccd8f2; --text-muted:#6a8bbf; --text-faint:#344f80;
+    --primary:#4d8ff0; --primary-h:#2a75e8; --primary-hl:#162550;
+    --success:#66bb6a; --success-hl:#0d2510;
+    --error:#e57373; --error-hl:#2a0d0d;
+    --warning:#ffb74d; --warning-hl:#2a1800;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.4);
+    --shadow-md:0 4px 14px rgba(0,0,0,.5);
+    --shadow-lg:0 12px 36px rgba(0,0,0,.6);
+  }
+}
+[data-theme="dark"]{
+  --bg:#070f22; --surface:#0b1830; --surface-2:#0e1e3a; --surface-off:#122548;
+  --border:#223870; --divider:#1a2f58;
+  --text:#ccd8f2; --text-muted:#6a8bbf; --text-faint:#344f80;
+  --primary:#4d8ff0; --primary-h:#2a75e8; --primary-hl:#162550;
+  --success:#66bb6a; --success-hl:#0d2510;
+  --error:#e57373; --error-hl:#2a0d0d;
+  --warning:#ffb74d; --warning-hl:#2a1800;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.4);
+  --shadow-md:0 4px 14px rgba(0,0,0,.5);
+  --shadow-lg:0 12px 36px rgba(0,0,0,.6);
+}
+[data-theme="light"]{
+  --bg:#f0f4fc; --surface:#fff; --surface-2:#f6f9ff; --surface-off:#e4ecf8;
+  --border:#b5c7e3; --divider:#c8d8ee;
+  --text:#0b1a3d; --text-muted:#3d5a8c; --text-faint:#8aa5cc;
+  --primary:#003d8f; --primary-h:#002a6b; --primary-hl:#ccd9f5;
+  --success:#2e7d32; --success-hl:#d8f0d9;
+  --error:#c0392b; --error-hl:#fce8e6;
+  --warning:#7a4200; --warning-hl:#fdebd0;
+  --shadow-sm:0 1px 3px rgba(20,50,120,.08);
+  --shadow-md:0 4px 14px rgba(20,50,120,.12);
+  --shadow-lg:0 12px 36px rgba(20,50,120,.16);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{
+  min-height:100dvh; font-family:var(--font);
+  font-size:clamp(1rem,.95rem + .25vw,1.125rem);
+  color:var(--text); background:var(--bg);
+  display:flex; flex-direction:column;
+  transition:background var(--tr),color var(--tr);
+}
+img,svg{display:block}
+input,button{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:var(--r-md)}
 
-    /* ── HEADER ── */
-    .header {
-      background: var(--color-surface);
-      border-bottom: 1px solid var(--color-divider);
-      padding: var(--space-4) var(--space-6);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-      position: sticky; top: 0; z-index: 10;
-    }
-    .logo { display: flex; align-items: center; gap: var(--space-3); }
-    .logo-icon { display:none; }
-    .logo-text { font-size: var(--text-lg); font-weight: 700; color: var(--color-text); }
-    .logo-sub { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 1px; }
-    .theme-btn {
-      width: 40px; height: 40px;
-      border-radius: var(--radius-full);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--color-text-muted);
-      border: 1px solid var(--color-border);
-    }
-    .theme-btn:hover { background: var(--color-surface-offset); color: var(--color-text); }
+/* ── HEADER ── */
+.hdr{
+  background:var(--surface); border-bottom:1px solid var(--divider);
+  box-shadow:var(--shadow-sm); padding:.75rem 1.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:10;
+}
+.hdr img{height:38px;width:auto}
+.theme-btn{
+  width:38px; height:38px; border-radius:var(--r-full);
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--border); color:var(--text-muted);
+  transition:background var(--tr),color var(--tr),border-color var(--tr);
+}
+.theme-btn:hover{background:var(--surface-off);color:var(--text)}
 
-    /* ── MAIN ── */
-    .main {
-      flex: 1;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding: var(--space-10) var(--space-4);
-    }
-    .card {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-md);
-      width: 100%;
-      max-width: 540px;
-      overflow: hidden;
-    }
-    .card-header {
-      padding: var(--space-8) var(--space-8) var(--space-6);
-      border-bottom: 1px solid var(--color-divider);
-      background: var(--color-surface-2);
-    }
-    .card-title {
-      font-size: var(--text-xl);
-      font-weight: 700;
-      color: var(--color-text);
-      margin-bottom: var(--space-2);
-    }
-    .card-subtitle {
-      font-size: var(--text-sm);
-      color: var(--color-text-muted);
-      line-height: 1.6;
-    }
-    .card-body { padding: var(--space-8); }
+/* ── MAIN ── */
+.main{
+  flex:1; display:flex; align-items:flex-start;
+  justify-content:center; padding:2.5rem 1rem;
+}
 
-    /* ── FORM ── */
-    .form-group { margin-bottom: var(--space-5); }
-    .label {
-      display: block;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--color-text);
-      margin-bottom: var(--space-2);
-    }
-    .label-req { color: var(--color-error); margin-right: var(--space-1); }
-    .input {
-      width: 100%;
-      padding: var(--space-3) var(--space-4);
-      background: var(--color-bg);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      font-size: var(--text-base);
-      color: var(--color-text);
-    }
-    .input::placeholder { color: var(--color-text-faint); }
-    .input:hover { border-color: var(--color-primary); }
-    .input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px oklch(from var(--color-primary) l c h / 0.15); }
+/* ── CARD ── */
+.card{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-xl); box-shadow:var(--shadow-md);
+  width:100%; max-width:520px; overflow:hidden;
+}
+.card-hdr{
+  padding:1.75rem 2rem 1.5rem; border-bottom:1px solid var(--divider);
+  background:var(--surface-2);
+}
+.card-title{font-size:1.2rem;font-weight:700;margin-bottom:.35rem}
+.card-sub{font-size:.875rem;color:var(--text-muted);line-height:1.65}
+.card-body{padding:1.75rem 2rem}
 
-    /* ── DROP ZONE ── */
-    .drop-zone {
-      border: 2px dashed var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: var(--space-10) var(--space-6);
-      text-align: center;
-      cursor: pointer;
-      background: var(--color-bg);
-      position: relative;
-      transition: border-color var(--transition), background var(--transition);
-    }
-    .drop-zone:hover, .drop-zone.drag-over {
-      border-color: var(--color-primary);
-      background: var(--color-primary-highlight);
-    }
-    .drop-zone input[type="file"] {
-      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
-    }
-    .drop-icon {
-      width: 48px; height: 48px;
-      margin: 0 auto var(--space-4);
-      color: var(--color-text-faint);
-    }
-    .drop-title {
-      font-size: var(--text-base);
-      font-weight: 600;
-      color: var(--color-text);
-      margin-bottom: var(--space-1);
-    }
-    .drop-hint { font-size: var(--text-sm); color: var(--color-text-muted); }
-    .drop-limit { font-size: var(--text-xs); color: var(--color-text-faint); margin-top: var(--space-2); }
+/* ── FORM ── */
+.fg{margin-bottom:1.25rem}
+.lbl{display:block;font-size:.875rem;font-weight:600;margin-bottom:.5rem;color:var(--text)}
+.inp{
+  width:100%; padding:.65rem 1rem;
+  background:var(--bg); border:1px solid var(--border);
+  border-radius:var(--r-md); font-size:1rem; color:var(--text);
+  transition:border-color var(--tr),box-shadow var(--tr);
+}
+.inp::placeholder{color:var(--text-faint)}
+.inp:hover{border-color:var(--primary)}
+.inp:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 15%,transparent)}
 
-    /* ── SELECTED FILE ── */
-    .file-preview {
-      display: none;
-      align-items: center;
-      gap: var(--space-3);
-      padding: var(--space-3) var(--space-4);
-      background: var(--color-primary-highlight);
-      border: 1px solid oklch(from var(--color-primary) l c h / 0.2);
-      border-radius: var(--radius-md);
-      margin-top: var(--space-3);
-    }
-    .file-preview.show { display: flex; }
-    .file-icon { width: 32px; height: 32px; color: var(--color-primary); flex-shrink: 0; }
-    .file-info { flex: 1; min-width: 0; }
-    .file-name { font-size: var(--text-sm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .file-size { font-size: var(--text-xs); color: var(--color-text-muted); }
-    .file-remove { color: var(--color-text-faint); padding: var(--space-1); border-radius: var(--radius-sm); }
-    .file-remove:hover { color: var(--color-error); background: var(--color-error-highlight); }
+/* ── DROP ZONE ── */
+.drop{
+  border:2px dashed var(--border); border-radius:var(--r-lg);
+  padding:2.5rem 1.5rem; text-align:center; cursor:pointer;
+  background:var(--bg); position:relative;
+  transition:border-color var(--tr),background var(--tr);
+}
+.drop:hover,.drop.over{border-color:var(--primary);background:var(--primary-hl)}
+.drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop-icon{width:44px;height:44px;margin:0 auto .75rem;color:var(--text-faint)}
+.drop-t{font-size:1rem;font-weight:600;margin-bottom:.25rem}
+.drop-h{font-size:.875rem;color:var(--text-muted)}
+.drop-lim{font-size:.75rem;color:var(--text-faint);margin-top:.35rem}
 
-    /* ── SUBMIT BTN ── */
-    .btn-primary {
-      width: 100%;
-      padding: var(--space-4) var(--space-6);
-      background: var(--color-primary);
-      color: #fff;
-      border-radius: var(--radius-md);
-      font-size: var(--text-base);
-      font-weight: 700;
-      margin-top: var(--space-6);
-      display: flex; align-items: center; justify-content: center; gap: var(--space-2);
-    }
-    .btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); box-shadow: var(--shadow-md); }
-    .btn-primary:active:not(:disabled) { transform: translateY(1px); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+/* ── FILE PREVIEW ── */
+.fprev{
+  display:none; align-items:center; gap:.75rem;
+  padding:.75rem 1rem;
+  background:var(--primary-hl);
+  border:1px solid color-mix(in srgb,var(--primary) 20%,transparent);
+  border-radius:var(--r-md); margin-top:.75rem;
+}
+.fprev.show{display:flex}
+.fprev-ico{width:30px;height:30px;color:var(--primary);flex-shrink:0}
+.fprev-info{flex:1;min-width:0}
+.fprev-name{font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fprev-size{font-size:.75rem;color:var(--text-muted)}
+.fprev-del{
+  color:var(--text-faint); padding:.25rem; border-radius:var(--r-md);
+  transition:color var(--tr),background var(--tr);
+}
+.fprev-del:hover{color:var(--error);background:var(--error-hl)}
 
-    /* ── PROGRESS ── */
-    .progress-wrap { margin-top: var(--space-4); display: none; }
-    .progress-wrap.show { display: block; }
-    .progress-label { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-2); display: flex; justify-content: space-between; }
-    .progress-bar-bg {
-      background: var(--color-surface-offset);
-      border-radius: var(--radius-full);
-      height: 8px; overflow: hidden;
-    }
-    .progress-bar {
-      height: 100%;
-      background: var(--color-primary);
-      border-radius: var(--radius-full);
-      width: 0%;
-      transition: width 0.3s ease;
-    }
+/* ── PROGRESS ── */
+.prog{display:none;margin-top:1rem}
+.prog.show{display:block}
+.prog-lbl{font-size:.875rem;color:var(--text-muted);display:flex;justify-content:space-between;margin-bottom:.5rem}
+.prog-track{background:var(--surface-off);border-radius:var(--r-full);height:8px;overflow:hidden}
+.prog-bar{height:100%;background:var(--primary);border-radius:var(--r-full);width:0%;transition:width .3s ease}
 
-    /* ── STATUS ── */
-    .status {
-      display: none;
-      align-items: center;
-      gap: var(--space-3);
-      padding: var(--space-4);
-      border-radius: var(--radius-md);
-      font-size: var(--text-sm);
-      font-weight: 500;
-      margin-top: var(--space-4);
-    }
-    .status.show { display: flex; }
-    .status.success { background: var(--color-success-highlight); color: var(--color-success); border: 1px solid oklch(from var(--color-success) l c h / 0.2); }
-    .status.error { background: var(--color-error-highlight); color: var(--color-error); border: 1px solid oklch(from var(--color-error) l c h / 0.2); }
-    .status.warning { background: var(--color-warning-highlight); color: var(--color-warning); border: 1px solid oklch(from var(--color-warning) l c h / 0.2); }
-    .status-icon { width: 20px; height: 20px; flex-shrink: 0; }
+/* ── STATUS ── */
+.status{
+  display:none; align-items:flex-start; gap:.65rem;
+  padding:.85rem 1rem; border-radius:var(--r-md);
+  font-size:.875rem; font-weight:500; margin-top:1rem; line-height:1.55;
+}
+.status.show{display:flex}
+.status.ok{background:var(--success-hl);color:var(--success);border:1px solid color-mix(in srgb,var(--success) 25%,transparent)}
+.status.err{background:var(--error-hl);color:var(--error);border:1px solid color-mix(in srgb,var(--error) 25%,transparent)}
+.status.warn{background:var(--warning-hl);color:var(--warning);border:1px solid color-mix(in srgb,var(--warning) 25%,transparent)}
+.status-ico{width:18px;height:18px;flex-shrink:0;margin-top:1px}
 
-    /* ── SECURITY NOTICE ── */
-    .security-note {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-3);
-      padding: var(--space-4);
-      background: var(--color-surface-offset);
-      border: 1px solid var(--color-divider);
-      border-radius: var(--radius-md);
-      margin-top: var(--space-5);
-    }
-    .security-note-icon { width: 18px; height: 18px; color: var(--color-text-faint); flex-shrink: 0; margin-top: 2px; }
-    .security-note-text { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.6; }
+/* ── SUBMIT ── */
+.btn-submit{
+  width:100%; padding:1rem 1.5rem; background:var(--primary); color:#fff;
+  border-radius:var(--r-md); font-size:1rem; font-weight:700;
+  margin-top:1.5rem; display:flex; align-items:center;
+  justify-content:center; gap:.5rem;
+  transition:background var(--tr),box-shadow var(--tr),transform var(--tr);
+}
+.btn-submit:hover:not(:disabled){background:var(--primary-h);box-shadow:var(--shadow-md)}
+.btn-submit:active:not(:disabled){transform:translateY(1px)}
+.btn-submit:disabled{opacity:.5;cursor:not-allowed}
 
-    /* ── CONFIG SCREEN ── */
-    .config-screen {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-md);
-      width: 100%; max-width: 540px;
-      padding: var(--space-8);
-    }
-    .config-title { font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-2); }
-    .config-hint { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-6); line-height: 1.6; }
-    .config-actions { display: flex; gap: var(--space-3); margin-top: var(--space-6); }
-    .btn-secondary {
-      flex: 1; padding: var(--space-3) var(--space-4);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      font-size: var(--text-sm); font-weight: 600;
-      color: var(--color-text-muted);
-    }
-    .btn-secondary:hover { border-color: var(--color-primary); color: var(--color-primary); }
-    .btn-config {
-      flex: 2; padding: var(--space-3) var(--space-4);
-      background: var(--color-primary);
-      color: #fff;
-      border-radius: var(--radius-md);
-      font-size: var(--text-sm); font-weight: 700;
-    }
-    .btn-config:hover { background: var(--color-primary-hover); }
+/* ── SEC NOTE ── */
+.sec{
+  display:flex; align-items:flex-start; gap:.6rem;
+  padding:.85rem 1rem; background:var(--surface-off);
+  border:1px solid var(--divider); border-radius:var(--r-md);
+  margin-top:1.25rem; font-size:.78rem; color:var(--text-muted); line-height:1.6;
+}
+.sec svg{width:16px;height:16px;flex-shrink:0;margin-top:2px;color:var(--text-faint)}
 
-    /* ── FOOTER ── */
-    .footer {
-      text-align: center;
-      padding: var(--space-6);
-      font-size: var(--text-xs);
-      color: var(--color-text-faint);
-      border-top: 1px solid var(--color-divider);
-    }
+/* ── FOOTER ── */
+.footer{
+  text-align:center; padding:1.25rem;
+  font-size:.78rem; color:var(--text-faint);
+  border-top:1px solid var(--divider); font-weight:600; letter-spacing:.04em;
+}
 
-    @media (max-width: 600px) {
-      .card-header, .card-body { padding: var(--space-6); }
-      .main { padding: var(--space-6) var(--space-4); }
-    }
-  </style>
+@media(max-width:600px){
+  .card-hdr,.card-body{padding:1.25rem}
+  .main{padding:1.25rem .75rem}
+  .hdr{padding:.65rem 1rem}
+}
+</style>
 </head>
 <body>
 
-<!-- HEADER -->
-<header class="header">
-  <div class="logo">
-    <div style="height:40px;display:flex;align-items:center;">
-      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 461.616 155.556" width="auto" height="44" style="max-height:44px">
-<style>.st0{fill:#003d8f;}.st1{fill:#0099d6;}</style>
-<g>
-	<g>
-		<g>
-			<path class="st0" d="M169.783,68.816h13.179c4.173,0,7.652-0.892,10.435-2.68c2.783-1.788,4.754-4.495,5.914-8.116     c0.185-0.66,0.358-1.353,0.521-2.081c0.163-0.731,0.303-1.589,0.418-2.575c0.118-0.99,0.2-2.167,0.244-3.532     c0.048-1.364,0.07-3.033,0.07-5.008s-0.022-3.648-0.07-5.012c-0.044-1.365-0.126-2.538-0.244-3.528     c-0.115-0.99-0.255-1.848-0.418-2.575c-0.163-0.731-0.336-1.425-0.521-2.085c-1.161-3.621-3.131-6.324-5.914-8.113     c-2.783-1.788-6.262-2.684-10.435-2.684h-13.179c-2.829,0-5.123,2.326-5.123,5.195v37.599     C164.661,66.49,166.954,68.816,169.783,68.816z M174.889,30.495c0-0.281,0.141-0.424,0.418-0.424h5.356     c2.366,0,4.269,0.39,5.707,1.166c1.438,0.776,2.458,2.152,3.061,4.132c0.14,0.375,0.255,0.787,0.347,1.233     c0.092,0.446,0.174,1.023,0.244,1.728c0.07,0.705,0.115,1.578,0.141,2.609c0.022,1.039,0.033,2.332,0.033,3.884     c0,1.552-0.011,2.857-0.033,3.918c-0.026,1.057-0.07,1.938-0.141,2.643c-0.07,0.709-0.152,1.286-0.244,1.732     c-0.093,0.446-0.207,0.836-0.347,1.162c-0.602,1.976-1.623,3.352-3.061,4.128c-1.438,0.78-3.341,1.166-5.707,1.166h-5.356     c-0.277,0-0.418-0.142-0.418-0.424V30.495z"/>
-			<path class="st0" d="M284.793,61.215l-6.086-12.159c2.643-1.173,4.705-2.916,6.191-5.222c1.482-2.302,2.225-5.009,2.225-8.113     c0-2.167-0.381-4.165-1.146-6.002c-0.765-1.833-1.856-3.412-3.271-4.727c-1.416-1.316-3.109-2.339-5.079-3.07     c-1.974-0.727-4.166-1.094-6.576-1.094h-14.428c-2.831,0-5.127,2.328-5.127,5.199V50.9v3.172v9.569     c0,2.864,2.29,5.186,5.114,5.186c2.824,0,5.114-2.322,5.114-5.186v-8.063v-4.322V50.96c0-0.281,0.14-0.42,0.418-0.42h6.332     l7.028,15.264c0.849,1.844,2.675,3.023,4.682,3.023C284.041,68.827,286.538,64.701,284.793,61.215z M275.159,40.096     c-1.161,1.08-2.717,1.623-4.665,1.623h-8.35c-0.277,0-0.418-0.142-0.418-0.424V30.214c0-0.281,0.14-0.424,0.418-0.424h8.35     c1.948,0,3.504,0.54,4.665,1.623c1.157,1.083,1.737,2.516,1.737,4.307C276.896,37.554,276.315,39.013,275.159,40.096z"/>
-			<path class="st0" d="M326.646,64.372v-0.075c0-2.455-1.962-4.444-4.382-4.444h-16.702c-0.231,0-0.418-0.19-0.418-0.424V49.48     c0-0.234,0.187-0.424,0.418-0.424h13.294c2.42,0,4.382-1.99,4.382-4.444c0-2.457-1.964-4.448-4.386-4.448h-13.291     c-0.231,0-0.418-0.19-0.418-0.424v-9.526c0-0.234,0.187-0.424,0.418-0.424h16.702c2.42,0,4.382-1.99,4.382-4.444v-0.075     c0-2.455-1.962-4.444-4.382-4.444h-22.222c-2.831,0-5.126,2.328-5.126,5.199v37.591c0,2.871,2.295,5.199,5.126,5.199h22.222     C324.684,68.816,326.646,66.826,326.646,64.372z"/>
-			<path class="st0" d="M362.727,20.827h-27.28c-2.517,0-4.558,2.069-4.558,4.622c0,2.553,2.041,4.623,4.558,4.623h8.106     c0.231,0,0.418,0.189,0.418,0.424V63.63c0,2.864,2.29,5.186,5.114,5.186c2.824,0,5.114-2.322,5.114-5.186V30.495     c0-0.234,0.187-0.424,0.418-0.424h8.11c2.515,0,4.554-2.068,4.554-4.619v-0.008C367.281,22.895,365.243,20.827,362.727,20.827z"/>
-			<path class="st0" d="M443.373,20.827c-2.826,0-5.116,2.323-5.116,5.189V39.53c0,0.234-0.187,0.424-0.418,0.424h-15.447     c-0.231,0-0.418-0.19-0.418-0.424V26.012c0-2.864-2.289-5.185-5.112-5.185c-2.826,0-5.116,2.323-5.116,5.189v37.613     c0,2.865,2.29,5.188,5.116,5.188c2.823,0,5.112-2.321,5.112-5.185V49.622c0-0.234,0.187-0.424,0.418-0.424h15.447     c0.231,0,0.418,0.189,0.418,0.424v14.006c0,2.865,2.29,5.188,5.116,5.188c2.824,0,5.112-2.321,5.112-5.185v-37.62     C448.485,23.148,446.196,20.827,443.373,20.827z"/>
-			<path class="st0" d="M209.872,68.827c1.892,0,3.596-1.113,4.429-2.802c0.038-0.038,0.038-0.115,0.076-0.153     c0.076-0.192,0.151-0.384,0.227-0.614l1.703-5.528h16.541l1.892,5.72c0.682,2.035,2.536,3.378,4.656,3.378     c2.801,0,4.883-2.342,4.883-4.952c0-0.499-0.076-1.037-0.227-1.536c0-0.038-0.038-0.077-0.038-0.115l-1.363-3.916l-12.642-36.776     c-0.152-0.461-0.454-0.691-0.908-0.691h-8.782c-0.454,0-0.757,0.23-0.908,0.691l-11.62,33.245l-2.574,7.332     c0,0.038-0.038,0.115-0.038,0.154C204.118,65.488,206.465,68.827,209.872,68.827z M224.482,34.086h0.227l5.375,16.814h-10.939     L224.482,34.086z"/>
-			<path class="st0" d="M400.308,56.187c-2.072-0.886-4.439-0.198-5.846,1.581c-0.126,0.159-0.235,0.277-0.352,0.413     c-0.001-0.003-0.003-0.005-0.003-0.008c-0.197,0.208-0.368,0.443-0.577,0.64c-0.021,0.021-0.041,0.041-0.062,0.061     c-1.182,1.027-2.765,1.544-4.754,1.544c-1.855,0-3.375-0.469-4.558-1.413c-1.183-0.937-2.029-2.23-2.539-3.88     c-0.137-0.424-0.255-0.881-0.348-1.376c-0.093-0.495-0.174-1.117-0.244-1.871c-0.066-0.75-0.115-1.694-0.137-2.823     c-0.026-1.128-0.037-2.538-0.037-4.232c0-1.694,0.011-3.104,0.037-4.236c0.022-1.128,0.07-2.07,0.137-2.819     c0.07-0.754,0.152-1.38,0.244-1.875c0.092-0.491,0.211-0.952,0.348-1.372c0.51-1.649,1.356-2.943,2.539-3.884     c1.183-0.941,2.702-1.413,4.558-1.413c1.009,0,1.898,0.153,2.699,0.419c0.506,0.203,1.556,0.751,3.226,2.332     c1.614,1.527,3.739,2.371,5.76,1.471c2.908-1.294,3.895-5.071,1.872-7.554c-1.759-2.159-4.43-4.342-8.35-5.227l-0.012,0.036     c-1.618-0.422-3.364-0.652-5.261-0.652c-4.177,0-7.715,0.979-10.613,2.928c-2.901,1.953-4.975,4.907-6.228,8.859     c-0.277,0.798-0.499,1.578-0.662,2.328c-0.162,0.753-0.288,1.616-0.381,2.575c-0.096,0.967-0.162,2.096-0.211,3.389     c-0.044,1.293-0.07,2.857-0.07,4.694c0,1.833,0.026,3.4,0.07,4.694c0.048,1.293,0.115,2.422,0.211,3.385     c0.093,0.967,0.218,1.837,0.381,2.613c0.163,0.776,0.384,1.541,0.662,2.291c1.253,3.955,3.327,6.905,6.228,8.859     c2.898,1.953,6.436,2.928,10.613,2.928c1.802,0,3.464-0.215,5.022-0.586c0.076-0.012,0.129-0.005,0.207-0.018     c0.088-0.015,0.157-0.052,0.245-0.069c0.09-0.024,0.178-0.051,0.267-0.076c3.686-0.796,6.249-2.859,7.929-4.981     c0.189-0.239,0.325-0.497,0.461-0.755c0.027-0.037,0.062-0.066,0.09-0.103c-0.009,0.002-0.02,0.001-0.029,0.003     C404.082,60.513,402.978,57.329,400.308,56.187z"/>
-		</g>
-		<g>
-			<g>
-				<path class="st0" d="M237.455,104.958c-2.253,0-4.079,1.852-4.079,4.136v7.909c0,3.234-1.169,4.581-3.773,4.581h-2.822h-0.021      h-2.078c-0.584,0-1.169-0.081-1.674-0.215c0.16-0.917,0.24-1.887,0.24-2.938v-9.338c0-2.285-1.826-4.136-4.079-4.136      c-2.253,0-4.079,1.852-4.079,4.136v9.338c0,3.126-0.956,4.364-3.003,4.364c-2.285,0-3.109-1.562-3.109-3.798h-0.026l0.026-0.728      v-9.176c0-2.284-1.826-4.136-4.078-4.136c-2.252,0-4.078,1.852-4.078,4.136v8.772c0,2.56-1.01,3.719-3.136,3.719h-3.029v-12.477      c0-2.292-1.832-4.15-4.092-4.15c-2.26,0-4.092,1.858-4.092,4.15v17.543c0,4.796-1.993,7.087-5.872,7.087      c-4.783,0-7.785-3.179-7.785-8.193c0-1.396,0.243-2.875,0.766-4.614c0.618-2.054-0.525-4.233-2.521-4.949      c-2.104-0.754-4.438,0.378-5.139,2.526c-0.868,2.659-1.263,4.874-1.263,7.036c0,8.731,6.669,15.01,15.942,15.01      c7.891,0,13.258-4.715,13.976-12.153h3.826c2.444,0,4.569-0.566,6.244-1.617c1.567,1.643,3.959,2.83,7.599,2.83      c3.215,0,5.713-0.809,7.492-2.291c1.541,0.674,3.162,1.077,4.942,1.077h2.078h0.021h6.064c5.553,0,8.688-3.638,8.688-10.132      v-9.175C241.533,106.81,239.707,104.958,237.455,104.958z"/>
-				<path class="st0" d="M256.539,124.266V93.142c0-2.284-1.826-4.136-4.078-4.136c-2.252,0-4.078,1.852-4.078,4.136v31.124      c0,2.284,1.826,4.136,4.078,4.136C254.713,128.402,256.539,126.55,256.539,124.266z"/>
-				<path class="st0" d="M283.803,89.006c-2.252,0-4.078,1.852-4.078,4.136v31.124c0,2.284,1.826,4.136,4.078,4.136      c2.252,0,4.078-1.852,4.078-4.136V93.142C287.881,90.858,286.055,89.006,283.803,89.006z"/>
-				<path class="st0" d="M300.736,104.42c-0.853,0-1.777,0.056-2.692,0.161c-1.826,0.21-3.075,1.974-2.676,3.793l0.103,0.469      c0.342,1.562,1.786,2.549,3.359,2.429c0.304-0.023,0.618-0.035,0.95-0.035c4.703,0,7.36,2.964,7.36,8.327      c0,0.7-0.053,1.374-0.133,2.021h-10.706c-1.703,0-3.084,1.4-3.084,3.128v0.562c0,1.727,1.381,3.128,3.084,3.128h15.456      c1.497,0,2.791-1.087,3.044-2.583c0.304-1.801,0.496-3.628,0.496-5.259C315.296,109.971,309.371,104.42,300.736,104.42z"/>
-				<path class="st0" d="M371.758,104.879l5.673-8.405c1.279-1.88,0.704-4.475-1.279-5.622c-1.743-1.015-3.967-0.489-5.098,1.185      l-7.879,11.657v8.273h6.433c6.007,0.075,10.419,2.181,11.569,9.608h-25.473v-11.883c0-1.147-0.667-2.181-1.687-2.632      c-2.54-1.109-5.747-2.106-10.141-2.106c-5.21,0-13.237,2.275-13.237,11.733c0,7.22,4.394,11.714,12.977,11.714h45.847      c0.093-1.354,0.148-1.861,0.148-2.745C389.611,113.604,384.216,104.879,371.758,104.879z M347.639,121.576h-3.411      c-3.615,0-5.506-2.049-5.506-4.889c0-4.043,3.541-5.096,5.469-5.096c1.298,0,2.503,0.32,3.448,0.715V121.576z"/>
-				<path class="st0" d="M443.971,104.979c-2.13,0.216-3.67,2.194-3.67,4.365v9.088c0,3.126-0.957,4.364-3.003,4.364      c-2.285,0-3.109-1.562-3.109-3.798h-0.026l0.026-0.728v-8.94c0-2.163-1.535-4.135-3.658-4.351      c-2.441-0.248-4.499,1.69-4.499,4.115v8.772c0,2.56-1.01,3.719-3.109,3.719h-3.056v-7.815c0-5.389-2.949-9.35-11.903-9.35      c-3.449,0-6.853,0.574-9.664,1.252c-1.451,0.35-2.479,1.65-2.479,3.162l0,19.109c0,3.423-0.77,5.794-4.038,5.794h-1.819h-0.068      v0.007c-1.822,0.038-3.29,1.541-3.29,3.398v0c0,1.857,1.468,3.361,3.29,3.398v0.013h2.338c0.032,0,0.059-0.006,0.091-0.006      l0.427-0.025l-0.087,0.002c7.015-0.155,11.339-3.945,11.339-10.939v-17.946c1.089-0.242,2.126-0.404,2.897-0.404      c3.188,0,4.809,1.266,4.809,4.176v8.616c0,2.415,1.93,4.373,4.312,4.373h7.619c2.445,0,4.543-0.566,6.218-1.643      c1.567,1.67,3.985,2.857,7.625,2.857c7.386,0,11-4.311,11-11.183v-9.324C448.485,106.674,446.42,104.731,443.971,104.979z"/>
-				<path class="st0" d="M267.853,104.958c-2.26,0-4.092,1.858-4.092,4.15v18.836c0,3.423-0.77,5.794-4.038,5.794h-1.444h-0.068      v0.007c-1.822,0.038-3.29,1.541-3.29,3.398v0c0,1.857,1.468,3.361,3.29,3.398v0.013h1.964c0.032,0,0.059-0.006,0.091-0.006      l0.401-0.025l-0.061,0.002c7.015-0.155,11.339-3.945,11.339-10.939v-20.479C271.944,106.816,270.112,104.958,267.853,104.958z"/>
-			</g>
-			<g>
-				<ellipse class="st0" cx="431.599" cy="90.108" rx="3.431" ry="3.479"/>
-				<g>
-					<ellipse class="st0" cx="435.849" cy="97.519" rx="3.431" ry="3.479"/>
-					<ellipse class="st0" cx="427.348" cy="97.519" rx="3.431" ry="3.479"/>
-				</g>
-			</g>
-			<g>
-				<ellipse class="st0" cx="204.921" cy="90.108" rx="3.431" ry="3.479"/>
-				<g>
-					<ellipse class="st0" cx="209.171" cy="97.519" rx="3.431" ry="3.479"/>
-					<ellipse class="st0" cx="200.671" cy="97.519" rx="3.431" ry="3.479"/>
-				</g>
-			</g>
-			<g>
-				<g>
-					<ellipse class="st0" cx="347.433" cy="97.519" rx="3.431" ry="3.479"/>
-					<ellipse class="st0" cx="338.933" cy="97.519" rx="3.431" ry="3.479"/>
-				</g>
-			</g>
-			<g>
-				<g>
-					<ellipse class="st0" cx="238.499" cy="97.519" rx="3.431" ry="3.479"/>
-					<ellipse class="st0" cx="229.998" cy="97.519" rx="3.431" ry="3.479"/>
-				</g>
-			</g>
-		</g>
-	</g>
-	<g>
-		<path class="st0" d="M66.308,113.531l18.184,9.936c3.867,2.112,8.539,2.112,12.406,0l41.789-22.8V74.033L66.308,113.531z"/>
-		<path class="st0" d="M129.912,118.72l-36.388,19.85c-1.771,0.966-3.911,0.966-5.682,0l-36.176-19.73    c-4.191-2.291-4.191-8.315,0-10.595l39.006-21.28l-0.056-0.022L69.094,75.193c-1.771-0.967-3.913-0.967-5.685,0L21.273,98.186    c-1.906,1.04-3.091,3.037-3.091,5.208v25.305c0,6.548,5.308,11.856,11.856,11.856h96.792c6.548,0,11.856-5.308,11.856-11.856    v-4.771C138.687,119.424,133.866,116.563,129.912,118.72z"/>
-	</g>
-	<g>
-		<path class="st1" d="M18.182,86.595l72.446-39.52L72.455,37.14c-1.945-1.062-4.093-1.589-6.24-1.583    c-2.148-0.007-4.298,0.52-6.244,1.583l-41.789,22.8v26.633l0,0V86.595z"/>
-		<path class="st1" d="M26.986,41.903l36.675-20.009c1.622-0.885,3.582-0.884,5.203,0.001l36.404,19.871    c4.191,2.28,4.191,8.304,0,10.595l-26.823,14.63l21.552,11.784c1.771,0.969,3.914,0.97,5.686,0.003l30.023-16.376    c1.836-1.002,2.979-2.926,2.979-5.018V31.622c0-6.391-5.181-11.571-11.571-11.571H29.94c-6.494,0-11.758,5.264-11.758,11.758    v4.869C18.182,41.196,23.019,44.068,26.986,41.903z"/>
-	</g>
-</g>
-<g>
-</g>
-<g>
-</g>
-<g>
-</g>
-<g>
-</g>
-<g>
-</g>
-<g>
-</g>
-</svg>
-    </div>
-  </div>
-  <button class="theme-btn" data-theme-toggle aria-label="تبديل الوضع">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+<header class="hdr">
+  <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBpZD0iTGF5ZXJfMSIgeD0iMHB4IiB5PSIwcHgiIHZpZXdCb3g9IjAgMCA0NjEuNjE2IDE1NS41NTYiIHdpZHRoPSI0NjEuNjE2IiBoZWlnaHQ9IjE1NS41NTYiPgo8c3R5bGU+LnN0MHtmaWxsOiMwMDNkOGZ9LnN0MXtmaWxsOiMwMDk5ZDZ9PC9zdHlsZT4KPGc+Cgk8Zz4KCQk8Zz4KCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTE2OS43ODMsNjguODE2aDEzLjE3OWM0LjE3MywwLDcuNjUyLTAuODkyLDEwLjQzNS0yLjY4YzIuNzgzLTEuNzg4LDQuNzU0LTQuNDk1LDUuOTE0LTguMTE2ICAgICBjMC4xODUtMC42NiwwLjM1OC0xLjM1MywwLjUyMS0yLjA4MWMwLjE2My0wLjczMSwwLjMwMy0xLjU4OSwwLjQxOC0yLjU3NWMwLjExOC0wLjk5LDAuMi0yLjE2NywwLjI0NC0zLjUzMiAgICAgYzAuMDQ4LTEuMzY0LDAuMDctMy4wMzMsMC4wNy01LjAwOHMtMC4wMjItMy42NDgtMC4wNy01LjAxMmMtMC4wNDQtMS4zNjUtMC4xMjYtMi41MzgtMC4yNDQtMy41MjggICAgIGMtMC4xMTUtMC45OS0wLjI1NS0xLjg0OC0wLjQxOC0yLjU3NWMtMC4xNjMtMC43MzEtMC4zMzYtMS40MjUtMC41MjEtMi4wODVjLTEuMTYxLTMuNjIxLTMuMTMxLTYuMzI0LTUuOTE0LTguMTEzICAgICBjLTIuNzgzLTEuNzg4LTYuMjYyLTIuNjg0LTEwLjQzNS0yLjY4NGgtMTMuMTc5Yy0yLjgyOSwwLTUuMTIzLDIuMzI2LTUuMTIzLDUuMTk1djM3LjU5OSAgICAgQzE2NC42NjEsNjYuNDksMTY2Ljk1NCw2OC44MTYsMTY5Ljc4Myw2OC44MTZ6IE0xNzQuODg5LDMwLjQ5NWMwLTAuMjgxLDAuMTQxLTAuNDI0LDAuNDE4LTAuNDI0aDUuMzU2ICAgICBjMi4zNjYsMCw0LjI2OSwwLjM5LDUuNzA3LDEuMTY2YzEuNDM4LDAuNzc2LDIuNDU4LDIuMTUyLDMuMDYxLDQuMTMyYzAuMTQsMC4zNzUsMC4yNTUsMC43ODcsMC4zNDcsMS4yMzMgICAgIGMwLjA5MiwwLjQ0NiwwLjE3NCwxLjAyMywwLjI0NCwxLjcyOGMwLjA3LDAuNzA1LDAuMTE1LDEuNTc4LDAuMTQxLDIuNjA5YzAuMDIyLDEuMDM5LDAuMDMzLDIuMzMyLDAuMDMzLDMuODg0ICAgICBjMCwxLjU1Mi0wLjAxMSwyLjg1Ny0wLjAzMywzLjkxOGMtMC4wMjYsMS4wNTctMC4wNywxLjkzOC0wLjE0MSwyLjY0M2MtMC4wNywwLjcwOS0wLjE1MiwxLjI4Ni0wLjI0NCwxLjczMiAgICAgYy0wLjA5MywwLjQ0Ni0wLjIwNywwLjgzNi0wLjM0NywxLjE2MmMtMC42MDIsMS45NzYtMS42MjMsMy4zNTItMy4wNjEsNC4xMjhjLTEuNDM4LDAuNzgtMy4zNDEsMS4xNjYtNS43MDcsMS4xNjZoLTUuMzU2ICAgICBjLTAuMjc3LDAtMC40MTgtMC4xNDItMC40MTgtMC40MjRWMzAuNDk1eiIvPgoJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjg0Ljc5Myw2MS4yMTVsLTYuMDg2LTEyLjE1OWMyLjY0My0xLjE3Myw0LjcwNS0yLjkxNiw2LjE5MS01LjIyMmMxLjQ4Mi0yLjMwMiwyLjIyNS01LjAwOSwyLjIyNS04LjExMyAgICAgYzAtMi4xNjctMC4zODEtNC4xNjUtMS4xNDYtNi4wMDJjLTAuNzY1LTEuODMzLTEuODU2LTMuNDEyLTMuMjcxLTQuNzI3Yy0xLjQxNi0xLjMxNi0zLjEwOS0yLjMzOS01LjA3OS0zLjA3ICAgICBjLTEuOTc0LTAuNzI3LTQuMTY2LTEuMDk0LTYuNTc2LTEuMDk0aC0xNC40MjhjLTIuODMxLDAtNS4xMjcsMi4zMjgtNS4xMjcsNS4xOTlWNTAuOXYzLjE3MnY5LjU2OSAgICAgYzAsMi44NjQsMi4yOSw1LjE4Niw1LjExNCw1LjE4NmMyLjgyNCwwLDUuMTE0LTIuMzIyLDUuMTE0LTUuMTg2di04LjA2M3YtNC4zMjJWNTAuOTZjMC0wLjI4MSwwLjE0LTAuNDIsMC40MTgtMC40Mmg2LjMzMiAgICAgbDcuMDI4LDE1LjI2NGMwLjg0OSwxLjg0NCwyLjY3NSwzLjAyMyw0LjY4MiwzLjAyM0MyODQuMDQxLDY4LjgyNywyODYuNTM4LDY0LjcwMSwyODQuNzkzLDYxLjIxNXogTTI3NS4xNTksNDAuMDk2ICAgICBjLTEuMTYxLDEuMDgtMi43MTcsMS42MjMtNC42NjUsMS42MjNoLTguMzVjLTAuMjc3LDAtMC40MTgtMC4xNDItMC40MTgtMC40MjRWMzAuMjE0YzAtMC4yODEsMC4xNC0wLjQyNCwwLjQxOC0wLjQyNGg4LjM1ICAgICBjMS45NDgsMCwzLjUwNCwwLjU0LDQuNjY1LDEuNjIzYzEuMTU3LDEuMDgzLDEuNzM3LDIuNTE2LDEuNzM3LDQuMzA3QzI3Ni44OTYsMzcuNTU0LDI3Ni4zMTUsMzkuMDEzLDI3NS4xNTksNDAuMDk2eiIvPgoJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMzI2LjY0Niw2NC4zNzJ2LTAuMDc1YzAtMi40NTUtMS45NjItNC40NDQtNC4zODItNC40NDRoLTE2LjcwMmMtMC4yMzEsMC0wLjQxOC0wLjE5LTAuNDE4LTAuNDI0VjQ5LjQ4ICAgICBjMC0wLjIzNCwwLjE4Ny0wLjQyNCwwLjQxOC0wLjQyNGgxMy4yOTRjMi40MiwwLDQuMzgyLTEuOTksNC4zODItNC40NDRjMC0yLjQ1Ny0xLjk2NC00LjQ0OC00LjM4Ni00LjQ0OGgtMTMuMjkxICAgICBjLTAuMjMxLDAtMC40MTgtMC4xOS0wLjQxOC0wLjQyNHYtOS41MjZjMC0wLjIzNCwwLjE4Ny0wLjQyNCwwLjQxOC0wLjQyNGgxNi43MDJjMi40MiwwLDQuMzgyLTEuOTksNC4zODItNC40NDR2LTAuMDc1ICAgICBjMC0yLjQ1NS0xLjk2Mi00LjQ0NC00LjM4Mi00LjQ0NGgtMjIuMjIyYy0yLjgzMSwwLTUuMTI2LDIuMzI4LTUuMTI2LDUuMTk5djM3LjU5MWMwLDIuODcxLDIuMjk1LDUuMTk5LDUuMTI2LDUuMTk5aDIyLjIyMiAgICAgQzMyNC42ODQsNjguODE2LDMyNi42NDYsNjYuODI2LDMyNi42NDYsNjQuMzcyeiIvPgoJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMzYyLjcyNywyMC44MjdoLTI3LjI4Yy0yLjUxNywwLTQuNTU4LDIuMDY5LTQuNTU4LDQuNjIyYzAsMi41NTMsMi4wNDEsNC42MjMsNC41NTgsNC42MjNoOC4xMDYgICAgIGMwLjIzMSwwLDAuNDE4LDAuMTg5LDAuNDE4LDAuNDI0VjYzLjYzYzAsMi44NjQsMi4yOSw1LjE4Niw1LjExNCw1LjE4NmMyLjgyNCwwLDUuMTE0LTIuMzIyLDUuMTE0LTUuMTg2VjMwLjQ5NSAgICAgYzAtMC4yMzQsMC4xODctMC40MjQsMC40MTgtMC40MjRoOC4xMWMyLjUxNSwwLDQuNTU0LTIuMDY4LDQuNTU0LTQuNjE5di0wLjAwOEMzNjcuMjgxLDIyLjg5NSwzNjUuMjQzLDIwLjgyNywzNjIuNzI3LDIwLjgyN3oiLz4KCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTQ0My4zNzMsMjAuODI3Yy0yLjgyNiwwLTUuMTE2LDIuMzIzLTUuMTE2LDUuMTg5VjM5LjUzYzAsMC4yMzQtMC4xODcsMC40MjQtMC40MTgsMC40MjRoLTE1LjQ0NyAgICAgYy0wLjIzMSwwLTAuNDE4LTAuMTktMC40MTgtMC40MjRWMjYuMDEyYzAtMi44NjQtMi4yODktNS4xODUtNS4xMTItNS4xODVjLTIuODI2LDAtNS4xMTYsMi4zMjMtNS4xMTYsNS4xODl2MzcuNjEzICAgICBjMCwyLjg2NSwyLjI5LDUuMTg4LDUuMTE2LDUuMTg4YzIuODIzLDAsNS4xMTItMi4zMjEsNS4xMTItNS4xODVWNDkuNjIyYzAtMC4yMzQsMC4xODctMC40MjQsMC40MTgtMC40MjRoMTUuNDQ3ICAgICBjMC4yMzEsMCwwLjQxOCwwLjE4OSwwLjQxOCwwLjQyNHYxNC4wMDZjMCwyLjg2NSwyLjI5LDUuMTg4LDUuMTE2LDUuMTg4YzIuODI0LDAsNS4xMTItMi4zMjEsNS4xMTItNS4xODV2LTM3LjYyICAgICBDNDQ4LjQ4NSwyMy4xNDgsNDQ2LjE5NiwyMC44MjcsNDQzLjM3MywyMC44Mjd6Ii8+CgkJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yMDkuODcyLDY4LjgyN2MxLjg5MiwwLDMuNTk2LTEuMTEzLDQuNDI5LTIuODAyYzAuMDM4LTAuMDM4LDAuMDM4LTAuMTE1LDAuMDc2LTAuMTUzICAgICBjMC4wNzYtMC4xOTIsMC4xNTEtMC4zODQsMC4yMjctMC42MTRsMS43MDMtNS41MjhoMTYuNTQxbDEuODkyLDUuNzJjMC42ODIsMi4wMzUsMi41MzYsMy4zNzgsNC42NTYsMy4zNzggICAgIGMyLjgwMSwwLDQuODgzLTIuMzQyLDQuODgzLTQuOTUyYzAtMC40OTktMC4wNzYtMS4wMzctMC4yMjctMS41MzZjMC0wLjAzOC0wLjAzOC0wLjA3Ny0wLjAzOC0wLjExNWwtMS4zNjMtMy45MTZsLTEyLjY0Mi0zNi43NzYgICAgIGMtMC4xNTItMC40NjEtMC40NTQtMC42OTEtMC45MDgtMC42OTFoLTguNzgyYy0wLjQ1NCwwLTAuNzU3LDAuMjMtMC45MDgsMC42OTFsLTExLjYyLDMzLjI0NWwtMi41NzQsNy4zMzIgICAgIGMwLDAuMDM4LTAuMDM4LDAuMTE1LTAuMDM4LDAuMTU0QzIwNC4xMTgsNjUuNDg4LDIwNi40NjUsNjguODI3LDIwOS44NzIsNjguODI3eiBNMjI0LjQ4MiwzNC4wODZoMC4yMjdsNS4zNzUsMTYuODE0aC0xMC45MzkgICAgIEwyMjQuNDgyLDM0LjA4NnoiLz4KCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTQwMC4zMDgsNTYuMTg3Yy0yLjA3Mi0wLjg4Ni00LjQzOS0wLjE5OC01Ljg0NiwxLjU4MWMtMC4xMjYsMC4xNTktMC4yMzUsMC4yNzctMC4zNTIsMC40MTMgICAgIGMtMC4wMDEtMC4wMDMtMC4wMDMtMC4wMDUtMC4wMDMtMC4wMDhjLTAuMTk3LDAuMjA4LTAuMzY4LDAuNDQzLTAuNTc3LDAuNjRjLTAuMDIxLDAuMDIxLTAuMDQxLDAuMDQxLTAuMDYyLDAuMDYxICAgICBjLTEuMTgyLDEuMDI3LTIuNzY1LDEuNTQ0LTQuNzU0LDEuNTQ0Yy0xLjg1NSwwLTMuMzc1LTAuNDY5LTQuNTU4LTEuNDEzYy0xLjE4My0wLjkzNy0yLjAyOS0yLjIzLTIuNTM5LTMuODggICAgIGMtMC4xMzctMC40MjQtMC4yNTUtMC44ODEtMC4zNDgtMS4zNzZjLTAuMDkzLTAuNDk1LTAuMTc0LTEuMTE3LTAuMjQ0LTEuODcxYy0wLjA2Ni0wLjc1LTAuMTE1LTEuNjk0LTAuMTM3LTIuODIzICAgICBjLTAuMDI2LTEuMTI4LTAuMDM3LTIuNTM4LTAuMDM3LTQuMjMyYzAtMS42OTQsMC4wMTEtMy4xMDQsMC4wMzctNC4yMzZjMC4wMjItMS4xMjgsMC4wNy0yLjA3LDAuMTM3LTIuODE5ICAgICBjMC4wNy0wLjc1NCwwLjE1Mi0xLjM4LDAuMjQ0LTEuODc1YzAuMDkyLTAuNDkxLDAuMjExLTAuOTUyLDAuMzQ4LTEuMzcyYzAuNTEtMS42NDksMS4zNTYtMi45NDMsMi41MzktMy44ODQgICAgIGMxLjE4My0wLjk0MSwyLjcwMi0xLjQxMyw0LjU1OC0xLjQxM2MxLjAwOSwwLDEuODk4LDAuMTUzLDIuNjk5LDAuNDE5YzAuNTA2LDAuMjAzLDEuNTU2LDAuNzUxLDMuMjI2LDIuMzMyICAgICBjMS42MTQsMS41MjcsMy43MzksMi4zNzEsNS43NiwxLjQ3MWMyLjkwOC0xLjI5NCwzLjg5NS01LjA3MSwxLjg3Mi03LjU1NGMtMS43NTktMi4xNTktNC40My00LjM0Mi04LjM1LTUuMjI3bC0wLjAxMiwwLjAzNiAgICAgYy0xLjYxOC0wLjQyMi0zLjM2NC0wLjY1Mi01LjI2MS0wLjY1MmMtNC4xNzcsMC03LjcxNSwwLjk3OS0xMC42MTMsMi45MjhjLTIuOTAxLDEuOTUzLTQuOTc1LDQuOTA3LTYuMjI4LDguODU5ICAgICBjLTAuMjc3LDAuNzk4LTAuNDk5LDEuNTc4LTAuNjYyLDIuMzI4Yy0wLjE2MiwwLjc1My0wLjI4OCwxLjYxNi0wLjM4MSwyLjU3NWMtMC4wOTYsMC45NjctMC4xNjIsMi4wOTYtMC4yMTEsMy4zODkgICAgIGMtMC4wNDQsMS4yOTMtMC4wNywyLjg1Ny0wLjA3LDQuNjk0YzAsMS44MzMsMC4wMjYsMy40LDAuMDcsNC42OTRjMC4wNDgsMS4yOTMsMC4xMTUsMi40MjIsMC4yMTEsMy4zODUgICAgIGMwLjA5MywwLjk2NywwLjIxOCwxLjgzNywwLjM4MSwyLjYxM2MwLjE2MywwLjc3NiwwLjM4NCwxLjU0MSwwLjY2MiwyLjI5MWMxLjI1MywzLjk1NSwzLjMyNyw2LjkwNSw2LjIyOCw4Ljg1OSAgICAgYzIuODk4LDEuOTUzLDYuNDM2LDIuOTI4LDEwLjYxMywyLjkyOGMxLjgwMiwwLDMuNDY0LTAuMjE1LDUuMDIyLTAuNTg2YzAuMDc2LTAuMDEyLDAuMTI5LTAuMDA1LDAuMjA3LTAuMDE4ICAgICBjMC4wODgtMC4wMTUsMC4xNTctMC4wNTIsMC4yNDUtMC4wNjljMC4wOS0wLjAyNCwwLjE3OC0wLjA1MSwwLjI2Ny0wLjA3NmMzLjY4Ni0wLjc5Niw2LjI0OS0yLjg1OSw3LjkyOS00Ljk4MSAgICAgYzAuMTg5LTAuMjM5LDAuMzI1LTAuNDk3LDAuNDYxLTAuNzU1YzAuMDI3LTAuMDM3LDAuMDYyLTAuMDY2LDAuMDktMC4xMDNjLTAuMDA5LDAuMDAyLTAuMDIsMC4wMDEtMC4wMjksMC4wMDMgICAgIEM0MDQuMDgyLDYwLjUxMyw0MDIuOTc4LDU3LjMyOSw0MDAuMzA4LDU2LjE4N3oiLz4KCQk8L2c+CgkJPGc+CgkJCTxnPgoJCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTIzNy40NTUsMTA0Ljk1OGMtMi4yNTMsMC00LjA3OSwxLjg1Mi00LjA3OSw0LjEzNnY3LjkwOWMwLDMuMjM0LTEuMTY5LDQuNTgxLTMuNzczLDQuNTgxaC0yLjgyMmgtMC4wMjEgICAgICBoLTIuMDc4Yy0wLjU4NCwwLTEuMTY5LTAuMDgxLTEuNjc0LTAuMjE1YzAuMTYtMC45MTcsMC4yNC0xLjg4NywwLjI0LTIuOTM4di05LjMzOGMwLTIuMjg1LTEuODI2LTQuMTM2LTQuMDc5LTQuMTM2ICAgICAgYy0yLjI1MywwLTQuMDc5LDEuODUyLTQuMDc5LDQuMTM2djkuMzM4YzAsMy4xMjYtMC45NTYsNC4zNjQtMy4wMDMsNC4zNjRjLTIuMjg1LDAtMy4xMDktMS41NjItMy4xMDktMy43OThoLTAuMDI2bDAuMDI2LTAuNzI4ICAgICAgdi05LjE3NmMwLTIuMjg0LTEuODI2LTQuMTM2LTQuMDc4LTQuMTM2Yy0yLjI1MiwwLTQuMDc4LDEuODUyLTQuMDc4LDQuMTM2djguNzcyYzAsMi41Ni0xLjAxLDMuNzE5LTMuMTM2LDMuNzE5aC0zLjAyOXYtMTIuNDc3ICAgICAgYzAtMi4yOTItMS44MzItNC4xNS00LjA5Mi00LjE1Yy0yLjI2LDAtNC4wOTIsMS44NTgtNC4wOTIsNC4xNXYxNy41NDNjMCw0Ljc5Ni0xLjk5Myw3LjA4Ny01Ljg3Miw3LjA4NyAgICAgIGMtNC43ODMsMC03Ljc4NS0zLjE3OS03Ljc4NS04LjE5M2MwLTEuMzk2LDAuMjQzLTIuODc1LDAuNzY2LTQuNjE0YzAuNjE4LTIuMDU0LTAuNTI1LTQuMjMzLTIuNTIxLTQuOTQ5ICAgICAgYy0yLjEwNC0wLjc1NC00LjQzOCwwLjM3OC01LjEzOSwyLjUyNmMtMC44NjgsMi42NTktMS4yNjMsNC44NzQtMS4yNjMsNy4wMzZjMCw4LjczMSw2LjY2OSwxNS4wMSwxNS45NDIsMTUuMDEgICAgICBjNy44OTEsMCwxMy4yNTgtNC43MTUsMTMuOTc2LTEyLjE1M2gzLjgyNmMyLjQ0NCwwLDQuNTY5LTAuNTY2LDYuMjQ0LTEuNjE3YzEuNTY3LDEuNjQzLDMuOTU5LDIuODMsNy41OTksMi44MyAgICAgIGMzLjIxNSwwLDUuNzEzLTAuODA5LDcuNDkyLTIuMjkxYzEuNTQxLDAuNjc0LDMuMTYyLDEuMDc3LDQuOTQyLDEuMDc3aDIuMDc4aDAuMDIxaDYuMDY0YzUuNTUzLDAsOC42ODgtMy42MzgsOC42ODgtMTAuMTMyICAgICAgdi05LjE3NUMyNDEuNTMzLDEwNi44MSwyMzkuNzA3LDEwNC45NTgsMjM3LjQ1NSwxMDQuOTU4eiIvPgoJCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTI1Ni41MzksMTI0LjI2NlY5My4xNDJjMC0yLjI4NC0xLjgyNi00LjEzNi00LjA3OC00LjEzNmMtMi4yNTIsMC00LjA3OCwxLjg1Mi00LjA3OCw0LjEzNnYzMS4xMjQgICAgICBjMCwyLjI4NCwxLjgyNiw0LjEzNiw0LjA3OCw0LjEzNkMyNTQuNzEzLDEyOC40MDIsMjU2LjUzOSwxMjYuNTUsMjU2LjUzOSwxMjQuMjY2eiIvPgoJCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTI4My44MDMsODkuMDA2Yy0yLjI1MiwwLTQuMDc4LDEuODUyLTQuMDc4LDQuMTM2djMxLjEyNGMwLDIuMjg0LDEuODI2LDQuMTM2LDQuMDc4LDQuMTM2ICAgICAgYzIuMjUyLDAsNC4wNzgtMS44NTIsNC4wNzgtNC4xMzZWOTMuMTQyQzI4Ny44ODEsOTAuODU4LDI4Ni4wNTUsODkuMDA2LDI4My44MDMsODkuMDA2eiIvPgoJCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTMwMC43MzYsMTA0LjQyYy0wLjg1MywwLTEuNzc3LDAuMDU2LTIuNjkyLDAuMTYxYy0xLjgyNiwwLjIxLTMuMDc1LDEuOTc0LTIuNjc2LDMuNzkzbDAuMTAzLDAuNDY5ICAgICAgYzAuMzQyLDEuNTYyLDEuNzg2LDIuNTQ5LDMuMzU5LDIuNDI5YzAuMzA0LTAuMDIzLDAuNjE4LTAuMDM1LDAuOTUtMC4wMzVjNC43MDMsMCw3LjM2LDIuOTY0LDcuMzYsOC4zMjcgICAgICBjMCwwLjctMC4wNTMsMS4zNzQtMC4xMzMsMi4wMjFoLTEwLjcwNmMtMS43MDMsMC0zLjA4NCwxLjQtMy4wODQsMy4xMjh2MC41NjJjMCwxLjcyNywxLjM4MSwzLjEyOCwzLjA4NCwzLjEyOGgxNS40NTYgICAgICBjMS40OTcsMCwyLjc5MS0xLjA4NywzLjA0NC0yLjU4M2MwLjMwNC0xLjgwMSwwLjQ5Ni0zLjYyOCwwLjQ5Ni01LjI1OUMzMTUuMjk2LDEwOS45NzEsMzA5LjM3MSwxMDQuNDIsMzAwLjczNiwxMDQuNDJ6Ii8+CgkJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMzcxLjc1OCwxMDQuODc5bDUuNjczLTguNDA1YzEuMjc5LTEuODgsMC43MDQtNC40NzUtMS4yNzktNS42MjJjLTEuNzQzLTEuMDE1LTMuOTY3LTAuNDg5LTUuMDk4LDEuMTg1ICAgICAgbC03Ljg3OSwxMS42NTd2OC4yNzNoNi40MzNjNi4wMDcsMC4wNzUsMTAuNDE5LDIuMTgxLDExLjU2OSw5LjYwOGgtMjUuNDczdi0xMS44ODNjMC0xLjE0Ny0wLjY2Ny0yLjE4MS0xLjY4Ny0yLjYzMiAgICAgIGMtMi41NC0xLjEwOS01Ljc0Ny0yLjEwNi0xMC4xNDEtMi4xMDZjLTUuMjEsMC0xMy4yMzcsMi4yNzUtMTMuMjM3LDExLjczM2MwLDcuMjIsNC4zOTQsMTEuNzE0LDEyLjk3NywxMS43MTRoNDUuODQ3ICAgICAgYzAuMDkzLTEuMzU0LDAuMTQ4LTEuODYxLDAuMTQ4LTIuNzQ1QzM4OS42MTEsMTEzLjYwNCwzODQuMjE2LDEwNC44NzksMzcxLjc1OCwxMDQuODc5eiBNMzQ3LjYzOSwxMjEuNTc2aC0zLjQxMSAgICAgIGMtMy42MTUsMC01LjUwNi0yLjA0OS01LjUwNi00Ljg4OWMwLTQuMDQzLDMuNTQxLTUuMDk2LDUuNDY5LTUuMDk2YzEuMjk4LDAsMi41MDMsMC4zMiwzLjQ0OCwwLjcxNVYxMjEuNTc2eiIvPgoJCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTQ0My45NzEsMTA0Ljk3OWMtMi4xMywwLjIxNi0zLjY3LDIuMTk0LTMuNjcsNC4zNjV2OS4wODhjMCwzLjEyNi0wLjk1Nyw0LjM2NC0zLjAwMyw0LjM2NCAgICAgIGMtMi4yODUsMC0zLjEwOS0xLjU2Mi0zLjEwOS0zLjc5OGgtMC4wMjZsMC4wMjYtMC43Mjh2LTguOTRjMC0yLjE2My0xLjUzNS00LjEzNS0zLjY1OC00LjM1MSAgICAgIGMtMi40NDEtMC4yNDgtNC40OTksMS42OS00LjQ5OSw0LjExNXY4Ljc3MmMwLDIuNTYtMS4wMSwzLjcxOS0zLjEwOSwzLjcxOWgtMy4wNTZ2LTcuODE1YzAtNS4zODktMi45NDktOS4zNS0xMS45MDMtOS4zNSAgICAgIGMtMy40NDksMC02Ljg1MywwLjU3NC05LjY2NCwxLjI1MmMtMS40NTEsMC4zNS0yLjQ3OSwxLjY1LTIuNDc5LDMuMTYybDAsMTkuMTA5YzAsMy40MjMtMC43Nyw1Ljc5NC00LjAzOCw1Ljc5NGgtMS44MTloLTAuMDY4ICAgICAgdjAuMDA3Yy0xLjgyMiwwLjAzOC0zLjI5LDEuNTQxLTMuMjksMy4zOTh2MGMwLDEuODU3LDEuNDY4LDMuMzYxLDMuMjksMy4zOTh2MC4wMTNoMi4zMzhjMC4wMzIsMCwwLjA1OS0wLjAwNiwwLjA5MS0wLjAwNiAgICAgIGwwLjQyNy0wLjAyNWwtMC4wODcsMC4wMDJjNy4wMTUtMC4xNTUsMTEuMzM5LTMuOTQ1LDExLjMzOS0xMC45Mzl2LTE3Ljk0NmMxLjA4OS0wLjI0MiwyLjEyNi0wLjQwNCwyLjg5Ny0wLjQwNCAgICAgIGMzLjE4OCwwLDQuODA5LDEuMjY2LDQuODA5LDQuMTc2djguNjE2YzAsMi40MTUsMS45Myw0LjM3Myw0LjMxMiw0LjM3M2g3LjYxOWMyLjQ0NSwwLDQuNTQzLTAuNTY2LDYuMjE4LTEuNjQzICAgICAgYzEuNTY3LDEuNjcsMy45ODUsMi44NTcsNy42MjUsMi44NTdjNy4zODYsMCwxMS00LjMxMSwxMS0xMS4xODN2LTkuMzI0QzQ0OC40ODUsMTA2LjY3NCw0NDYuNDIsMTA0LjczMSw0NDMuOTcxLDEwNC45Nzl6Ii8+CgkJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjY3Ljg1MywxMDQuOTU4Yy0yLjI2LDAtNC4wOTIsMS44NTgtNC4wOTIsNC4xNXYxOC44MzZjMCwzLjQyMy0wLjc3LDUuNzk0LTQuMDM4LDUuNzk0aC0xLjQ0NGgtMC4wNjggICAgICB2MC4wMDdjLTEuODIyLDAuMDM4LTMuMjksMS41NDEtMy4yOSwzLjM5OHYwYzAsMS44NTcsMS40NjgsMy4zNjEsMy4yOSwzLjM5OHYwLjAxM2gxLjk2NGMwLjAzMiwwLDAuMDU5LTAuMDA2LDAuMDkxLTAuMDA2ICAgICAgbDAuNDAxLTAuMDI1bC0wLjA2MSwwLjAwMmM3LjAxNS0wLjE1NSwxMS4zMzktMy45NDUsMTEuMzM5LTEwLjkzOXYtMjAuNDc5QzI3MS45NDQsMTA2LjgxNiwyNzAuMTEyLDEwNC45NTgsMjY3Ljg1MywxMDQuOTU4eiIvPgoJCQk8L2c+CgkJCTxnPgoJCQkJPGVsbGlwc2UgY2xhc3M9InN0MCIgY3g9IjQzMS41OTkiIGN5PSI5MC4xMDgiIHJ4PSIzLjQzMSIgcnk9IjMuNDc5Ii8+CgkJCQk8Zz4KCQkJCQk8ZWxsaXBzZSBjbGFzcz0ic3QwIiBjeD0iNDM1Ljg0OSIgY3k9Ijk3LjUxOSIgcng9IjMuNDMxIiByeT0iMy40NzkiLz4KCQkJCQk8ZWxsaXBzZSBjbGFzcz0ic3QwIiBjeD0iNDI3LjM0OCIgY3k9Ijk3LjUxOSIgcng9IjMuNDMxIiByeT0iMy40NzkiLz4KCQkJCTwvZz4KCQkJPC9nPgoJCQk8Zz4KCQkJCTxlbGxpcHNlIGNsYXNzPSJzdDAiIGN4PSIyMDQuOTIxIiBjeT0iOTAuMTA4IiByeD0iMy40MzEiIHJ5PSIzLjQ3OSIvPgoJCQkJPGc+CgkJCQkJPGVsbGlwc2UgY2xhc3M9InN0MCIgY3g9IjIwOS4xNzEiIGN5PSI5Ny41MTkiIHJ4PSIzLjQzMSIgcnk9IjMuNDc5Ii8+CgkJCQkJPGVsbGlwc2UgY2xhc3M9InN0MCIgY3g9IjIwMC42NzEiIGN5PSI5Ny41MTkiIHJ4PSIzLjQzMSIgcnk9IjMuNDc5Ii8+CgkJCQk8L2c+CgkJCTwvZz4KCQkJPGc+CgkJCQk8Zz4KCQkJCQk8ZWxsaXBzZSBjbGFzcz0ic3QwIiBjeD0iMzQ3LjQzMyIgY3k9Ijk3LjUxOSIgcng9IjMuNDMxIiByeT0iMy40NzkiLz4KCQkJCQk8ZWxsaXBzZSBjbGFzcz0ic3QwIiBjeD0iMzM4LjkzMyIgY3k9Ijk3LjUxOSIgcng9IjMuNDMxIiByeT0iMy40NzkiLz4KCQkJCTwvZz4KCQkJPC9nPgoJCQk8Zz4KCQkJCTxnPgoJCQkJCTxlbGxpcHNlIGNsYXNzPSJzdDAiIGN4PSIyMzguNDk5IiBjeT0iOTcuNTE5IiByeD0iMy40MzEiIHJ5PSIzLjQ3OSIvPgoJCQkJCTxlbGxpcHNlIGNsYXNzPSJzdDAiIGN4PSIyMjkuOTk4IiBjeT0iOTcuNTE5IiByeD0iMy40MzEiIHJ5PSIzLjQ3OSIvPgoJCQkJPC9nPgoJCQk8L2c+CgkJPC9nPgoJPC9nPgoJPGc+CgkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTY2LjMwOCwxMTMuNTMxbDE4LjE4NCw5LjkzNmMzLjg2NywyLjExMiw4LjUzOSwyLjExMiwxMi40MDYsMGw0MS43ODktMjIuOFY3NC4wMzNMNjYuMzA4LDExMy41MzF6Ii8+CgkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTEyOS45MTIsMTE4LjcybC0zNi4zODgsMTkuODVjLTEuNzcxLDAuOTY2LTMuOTExLDAuOTY2LTUuNjgyLDBsLTM2LjE3Ni0xOS43MyAgICBjLTQuMTkxLTIuMjkxLTQuMTkxLTguMzE1LDAtMTAuNTk1bDM5LjAwNi0yMS4yOGwtMC4wNTYtMC4wMjJMNjkuMDk0LDc1LjE5M2MtMS43NzEtMC45NjctMy45MTMtMC45NjctNS42ODUsMEwyMS4yNzMsOTguMTg2ICAgIGMtMS45MDYsMS4wNC0zLjA5MSwzLjAzNy0zLjA5MSw1LjIwOHYyNS4zMDVjMCw2LjU0OCw1LjMwOCwxMS44NTYsMTEuODU2LDExLjg1Nmg5Ni43OTJjNi41NDgsMCwxMS44NTYtNS4zMDgsMTEuODU2LTExLjg1NiAgICB2LTQuNzcxQzEzOC42ODcsMTE5LjQyNCwxMzMuODY2LDExNi41NjMsMTI5LjkxMiwxMTguNzJ6Ii8+Cgk8L2c+Cgk8Zz4KCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMTguMTgyLDg2LjU5NWw3Mi40NDYtMzkuNTJMNzIuNDU1LDM3LjE0Yy0xLjk0NS0xLjA2Mi00LjA5My0xLjU4OS02LjI0LTEuNTgzICAgIGMtMi4xNDgtMC4wMDctNC4yOTgsMC41Mi02LjI0NCwxLjU4M2wtNDEuNzg5LDIyLjh2MjYuNjMzbDAsMFY4Ni41OTV6Ii8+CgkJPHBhdGggY2xhc3M9InN0MSIgZD0iTTI2Ljk4Niw0MS45MDNsMzYuNjc1LTIwLjAwOWMxLjYyMi0wLjg4NSwzLjU4Mi0wLjg4NCw1LjIwMywwLjAwMWwzNi40MDQsMTkuODcxICAgIGM0LjE5MSwyLjI4LDQuMTkxLDguMzA0LDAsMTAuNTk1bC0yNi44MjMsMTQuNjNsMjEuNTUyLDExLjc4NGMxLjc3MSwwLjk2OSwzLjkxNCwwLjk3LDUuNjg2LDAuMDAzbDMwLjAyMy0xNi4zNzYgICAgYzEuODM2LTEuMDAyLDIuOTc5LTIuOTI2LDIuOTc5LTUuMDE4VjMxLjYyMmMwLTYuMzkxLTUuMTgxLTExLjU3MS0xMS41NzEtMTEuNTcxSDI5Ljk0Yy02LjQ5NCwwLTExLjc1OCw1LjI2NC0xMS43NTgsMTEuNzU4ICAgIHY0Ljg2OUMxOC4xODIsNDEuMTk2LDIzLjAxOSw0NC4wNjgsMjYuOTg2LDQxLjkwM3oiLz4KCTwvZz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8L3N2Zz4=" alt="DHIT" height="38">
+  <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+    <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
   </button>
 </header>
 
-<!-- MAIN: UPLOAD CARD -->
-<main class="main" id="main">
-
-  <!-- CONFIG MODAL (shown if not configured) -->
-  <div class="config-screen" id="configScreen">
-    <div class="config-title">⚙️ إعداد البوت</div>
-    <div class="config-hint">أدخل بيانات البوت لتفعيل نظام الرفع. هذه البيانات تُحفظ في المتصفح فقط ولا تُرسل لأي خادم خارجي.</div>
-    <div class="form-group">
-      <label class="label">Bot Token <span class="label-req">*</span></label>
-      <input type="text" class="input" id="cfgToken" placeholder="123456789:AABBcc..." dir="ltr">
-    </div>
-    <div class="form-group">
-      <label class="label">Chat ID (الجروب الخاص) <span class="label-req">*</span></label>
-      <input type="text" class="input" id="cfgChatId" placeholder="-100123456789" dir="ltr">
-    </div>
-    <div class="form-group">
-      <label class="label">كلمة مرور الصفحة (اختياري)</label>
-      <input type="password" class="input" id="cfgPassword" placeholder="اتركها فارغة إن لم تريد حمايةً بكلمة مرور">
-    </div>
-    <div class="config-actions">
-      <button class="btn-secondary" onclick="skipConfig()">تخطي</button>
-      <button class="btn-config" onclick="saveConfig()">حفظ الإعدادات</button>
-    </div>
-  </div>
-
-  <!-- PASSWORD SCREEN -->
-  <div class="config-screen" id="passwordScreen" style="display:none">
-    <div class="config-title">🔒 هذه الصفحة محمية</div>
-    <div class="config-hint">أدخل كلمة المرور للوصول إلى صفحة رفع الملفات.</div>
-    <div class="form-group">
-      <label class="label">كلمة المرور <span class="label-req">*</span></label>
-      <input type="password" class="input" id="inputPassword" placeholder="أدخل كلمة المرور">
-    </div>
-    <div id="pwdError" class="status error" style="display:none; margin-top:var(--space-3);">
-      <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-      <span>كلمة المرور غير صحيحة، حاول مجدداً.</span>
-    </div>
-    <button class="btn-config" style="margin-top:var(--space-5); width:100%;" onclick="checkPassword()">دخول</button>
-  </div>
-
-  <!-- UPLOAD CARD -->
-  <div class="card" id="uploadCard" style="display:none">
-    <div class="card-header">
-      <div class="card-title">📎 رفع ملف للدعم الفني</div>
-      <div class="card-subtitle">اختر الملف المطلوب وأدخل بياناتك، سيصل الملف مباشرةً لفريق الدعم عبر Telegram.</div>
+<main class="main">
+  <div class="card">
+    <div class="card-hdr">
+      <div class="card-title">📎 Upload file</div>
+      <div class="card-sub">Choose your file and send it directly to the support team.</div>
     </div>
     <div class="card-body">
-      <!-- Client name -->
-      <div class="form-group">
-        <label class="label" for="clientName">اسمك <span class="label-req">*</span></label>
-        <input type="text" class="input" id="clientName" placeholder="مثال: أحمد محمد">
+
+      <div class="fg">
+        <label class="lbl" for="clientName">Client name</label>
+        <input type="text" class="inp" id="clientName" placeholder="Example: John Smith" autocomplete="name">
       </div>
-      <!-- Ticket / note -->
-      <div class="form-group">
-        <label class="label" for="clientNote">ملاحظة أو رقم التذكرة</label>
-        <input type="text" class="input" id="clientNote" placeholder="مثال: مشكلة في الفاتورة #TKT-0042">
+
+      <div class="fg">
+        <label class="lbl" for="clientNote">Note or ticket number</label>
+        <input type="text" class="inp" id="clientNote" placeholder="Example: Invoice issue #TKT-0042">
       </div>
-      <!-- Drop zone -->
-      <div class="form-group" style="margin-bottom:0">
-        <label class="label">الملف المطلوب رفعه <span class="label-req">*</span></label>
-        <div class="drop-zone" id="dropZone">
-          <input type="file" id="fileInput" accept="*/*">
+
+      <div class="fg" style="margin-bottom:0">
+        <label class="lbl">File</label>
+        <div class="drop" id="dropZone">
+          <input type="file" id="fileInput" aria-label="Choose file">
           <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="17 8 12 3 7 8"/>
             <line x1="12" y1="3" x2="12" y2="15"/>
           </svg>
-          <div class="drop-title">اسحب الملف هنا أو انقر للاختيار</div>
-          <div class="drop-hint">أي نوع ملف مدعوم</div>
-          <div class="drop-limit">الحجم الأقصى: 50 MB</div>
+          <div class="drop-t">Drag your file here or click to choose</div>
+          <div class="drop-h">Any file type is supported</div>
+          <div class="drop-lim">Maximum size: 50 MB</div>
         </div>
-        <div class="file-preview" id="filePreview">
-          <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+
+        <div class="fprev" id="filePreview">
+          <svg class="fprev-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
             <polyline points="14 2 14 8 20 8"/>
           </svg>
-          <div class="file-info">
-            <div class="file-name" id="fileName"></div>
-            <div class="file-size" id="fileSize"></div>
+          <div class="fprev-info">
+            <div class="fprev-name" id="fileName"></div>
+            <div class="fprev-size" id="fileSize"></div>
           </div>
-          <button class="file-remove" onclick="removeFile()" aria-label="حذف الملف">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <button class="fprev-del" id="removeFile" aria-label="Remove file">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
           </button>
         </div>
       </div>
 
-      <!-- Progress -->
-      <div class="progress-wrap" id="progressWrap">
-        <div class="progress-label">
-          <span>جارٍ الرفع...</span>
-          <span id="progressPct">0%</span>
-        </div>
-        <div class="progress-bar-bg"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="prog" id="prog">
+        <div class="prog-lbl"><span>Uploading...</span><span id="progPct">0%</span></div>
+        <div class="prog-track"><div class="prog-bar" id="progBar"></div></div>
       </div>
 
-      <!-- Status -->
       <div class="status" id="statusBox">
-        <svg class="status-icon" id="statusIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
-        <span id="statusText"></span>
+        <svg class="status-ico" id="statusIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+        <span id="statusTxt"></span>
       </div>
 
-      <!-- Submit -->
-      <button class="btn-primary" id="submitBtn" onclick="uploadFile()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        إرسال الملف لفريق الدعم
+      <button class="btn-submit" id="submitBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M22 2L11 13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+        Send
       </button>
 
-      <!-- Security note -->
-      <div class="security-note">
-        <svg class="security-note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <div class="security-note-text">الملف يُرسل مباشرةً من جهازك إلى Telegram عبر API رسمي آمن. لا يُخزَّن على أي خادم وسيط ولا يستهلك إنترنت الطرف الآخر.</div>
+      <div class="sec">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Secure support file sync — direct, fast, and reliable.</span>
       </div>
 
-      <div style="margin-top:var(--space-4); text-align:center;">
-        <button style="font-size:var(--text-xs); color:var(--color-text-faint); text-decoration:underline; background:none; border:none; cursor:pointer;" onclick="showConfig()">⚙️ تعديل إعدادات البوت</button>
-      </div>
     </div>
   </div>
-
 </main>
 
 <footer class="footer">DHIT File Sync</footer>
 
 <script>
-// ── THEME TOGGLE ──
-(function(){
-  const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;
-  let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
-  r.setAttribute('data-theme',d);
-  updateThemeIcon(d);
-  t&&t.addEventListener('click',()=>{
-    d=d==='dark'?'light':'dark';
-    r.setAttribute('data-theme',d);
-    updateThemeIcon(d);
-  });
-  function updateThemeIcon(m){
-    t.innerHTML=m==='dark'
-      ?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-      :'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-  }
-})();
+// ── WORKER URL ──
+const WORKER = 'https://telegram-upload-proxy.dhit-workspace.workers.dev';
 
-// ── CONFIG STORAGE (memory-only, no localStorage) ──
-let CONFIG = { token: '', chatId: '', password: '' };
+// ── THEME ──
+const html  = document.documentElement;
+const btn   = document.getElementById('themeBtn');
+const ico   = document.getElementById('themeIcon');
+const SUN   = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+const MOON  = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 
-function loadConfig() {
-  // Try sessionStorage as fallback (works in some sandboxes)
-  try {
-    const saved = sessionStorage.getItem('filesync_cfg');
-    if (saved) { CONFIG = JSON.parse(saved); return true; }
-  } catch(e) {}
-  return false;
+let theme = window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+
+function applyTheme(t) {
+  theme = t;
+  html.setAttribute('data-theme', t);
+  ico.innerHTML = t === 'dark' ? SUN : MOON;
+  btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
 }
 
-function persistConfig() {
-  try { sessionStorage.setItem('filesync_cfg', JSON.stringify(CONFIG)); } catch(e) {}
-}
-
-function init() {
-  try {
-    const hasCfg = loadConfig();
-    if (hasCfg && CONFIG.token && CONFIG.chatId) {
-      document.getElementById('configScreen').style.display = 'none';
-      if (CONFIG.password) {
-        document.getElementById('passwordScreen').style.display = 'block';
-      } else {
-        document.getElementById('uploadCard').style.display = 'block';
-      }
-    }
-    // else: configScreen is already visible by default (no JS needed)
-  } catch(e) {
-    // If anything fails, configScreen is already visible — safe fallback
-    console.error('Init error:', e);
-  }
-}
-
-function saveConfig() {
-  const token = document.getElementById('cfgToken').value.trim();
-  const chatId = document.getElementById('cfgChatId').value.trim();
-  const password = document.getElementById('cfgPassword').value;
-  if (!token || !chatId) { alert('Token وChat ID مطلوبان.'); return; }
-  CONFIG = { token, chatId, password };
-  persistConfig();
-  document.getElementById('configScreen').style.display = 'none';
-  document.getElementById('passwordScreen').style.display = 'none';
-  document.getElementById('uploadCard').style.display = 'block';
-}
-
-function skipConfig() {
-  document.getElementById('configScreen').style.display = 'none';
-  document.getElementById('passwordScreen').style.display = 'none';
-  document.getElementById('uploadCard').style.display = 'block';
-}
-
-function showConfig() {
-  document.getElementById('uploadCard').style.display = 'none';
-  document.getElementById('cfgToken').value = CONFIG.token || '';
-  document.getElementById('cfgChatId').value = CONFIG.chatId || '';
-  document.getElementById('configScreen').style.display = 'block';
-}
-
-function checkPassword() {
-  const input = document.getElementById('inputPassword').value;
-  if (input === CONFIG.password) {
-    document.getElementById('passwordScreen').style.display = 'none';
-    document.getElementById('uploadCard').style.display = 'block';
-  } else {
-    document.getElementById('pwdError').style.display = 'flex';
-  }
-}
+applyTheme(theme);
+window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', e => applyTheme(e.matches ? 'dark' : 'light'));
+btn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
 
 // ── DROP ZONE ──
-const dropZone = document.getElementById('dropZone');
+const dropZone  = document.getElementById('dropZone');
 const fileInput = document.getElementById('fileInput');
 
-dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
-dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('over'));
 dropZone.addEventListener('drop', e => {
-  e.preventDefault(); dropZone.classList.remove('drag-over');
-  if (e.dataTransfer.files.length) { fileInput.files = e.dataTransfer.files; showFilePreview(e.dataTransfer.files[0]); }
+  e.preventDefault();
+  dropZone.classList.remove('over');
+  if (e.dataTransfer.files.length) {
+    fileInput.files = e.dataTransfer.files;
+    previewFile(e.dataTransfer.files[0]);
+  }
 });
-fileInput.addEventListener('change', () => { if (fileInput.files[0]) showFilePreview(fileInput.files[0]); });
+fileInput.addEventListener('change', () => { if (fileInput.files[0]) previewFile(fileInput.files[0]); });
 
-function showFilePreview(file) {
-  document.getElementById('fileName').textContent = file.name;
-  document.getElementById('fileSize').textContent = formatBytes(file.size);
+document.getElementById('removeFile').addEventListener('click', () => {
+  fileInput.value = '';
+  document.getElementById('filePreview').classList.remove('show');
+  hideStatus();
+});
+
+function previewFile(f) {
+  document.getElementById('fileName').textContent = f.name;
+  document.getElementById('fileSize').textContent = fmtBytes(f.size);
   document.getElementById('filePreview').classList.add('show');
   hideStatus();
 }
 
-function removeFile() {
-  fileInput.value = '';
-  document.getElementById('filePreview').classList.remove('show');
-  hideStatus();
-}
-
-function formatBytes(b) {
-  if (b < 1024) return b + ' B';
-  if (b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
-  return (b/1024/1024).toFixed(2) + ' MB';
+function fmtBytes(b) {
+  if (b < 1024)        return b + ' B';
+  if (b < 1048576)     return (b / 1024).toFixed(1) + ' KB';
+  return (b / 1048576).toFixed(2) + ' MB';
 }
 
 // ── UPLOAD ──
-async function uploadFile() {
+document.getElementById('submitBtn').addEventListener('click', () => {
   const name = document.getElementById('clientName').value.trim();
   const note = document.getElementById('clientNote').value.trim();
   const file = fileInput.files[0];
 
-  if (!name) { showStatus('warning', 'الرجاء إدخال اسمك أولاً.'); return; }
-  if (!file) { showStatus('warning', 'الرجاء اختيار ملف أولاً.'); return; }
-  if (!CONFIG.token || !CONFIG.chatId) { showStatus('error', 'البوت غير مُعدٌّ. انقر على "تعديل إعدادات البوت".'); return; }
+  if (!file) { showStatus('warn', 'Please choose a file first.'); return; }
+  if (file.size > 52428800) { showStatus('err', 'File size exceeds the 50 MB limit.'); return; }
 
-  const MAX_SIZE = 50 * 1024 * 1024;
-  if (file.size > MAX_SIZE) { showStatus('error', 'حجم الملف يتجاوز الحد المسموح (50 MB).'); return; }
+  const caption =
+    `📎 New support file
 
-  const btn = document.getElementById('submitBtn');
-  btn.disabled = true;
-  showProgress(0);
+` +
+    `👤 Client: ${name || 'Not provided'}
+` +
+    (note ? `📝 Note: ${note}
+` : '') +
+    `📁 File: ${file.name}
+` +
+    `📦 Size: ${fmtBytes(file.size)}
+` +
+    `🕐 Time: ${new Date().toLocaleString('en-GB')}`;
+
+  const fd = new FormData();
+  fd.append('caption',    caption);
+  fd.append('parse_mode', 'Markdown');
+  fd.append('document',   file, file.name);
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  showProg(0);
   hideStatus();
 
-  const caption = `📎 *ملف جديد من العميل*
+  const xhr = new XMLHttpRequest();
+  xhr.open('POST', WORKER);
 
-👤 الاسم: ${name}${note ? '
-📝 الملاحظة: ' + note : ''}
-📁 اسم الملف: ${file.name}
-📦 الحجم: ${formatBytes(file.size)}
-🕐 التوقيت: ${new Date().toLocaleString('ar-EG')}`;
+  xhr.upload.addEventListener('progress', e => {
+    if (e.lengthComputable) showProg(Math.round(e.loaded / e.total * 100));
+  });
 
-  const formData = new FormData();
-  formData.append('chat_id', CONFIG.chatId);
-  formData.append('caption', caption);
-  formData.append('parse_mode', 'Markdown');
-  formData.append('document', file, file.name);
+  xhr.onload = () => {
+    hideProg();
+    submitBtn.disabled = false;
+    try {
+      const res = JSON.parse(xhr.responseText);
+      if (res.ok) {
+        showStatus('ok', '✅ File sent successfully to the support team!');
+        fileInput.value = '';
+        document.getElementById('filePreview').classList.remove('show');
+        document.getElementById('clientName').value = '';
+        document.getElementById('clientNote').value = '';
+      } else {
+        showStatus('err', '❌ Upload failed: ' + (res.description || 'Unknown error'));
+      }
+    } catch(e) {
+      showStatus('err', '❌ Failed to read server response.');
+    }
+  };
 
-  try {
-    // Simulate progress (XHR for real progress)
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', `https://api.telegram.org/bot${CONFIG.token}/sendDocument`);
+  xhr.onerror = () => {
+    hideProg();
+    submitBtn.disabled = false;
+    showStatus('err', '❌ Connection failed. Please check your internet and try again.');
+  };
 
-    xhr.upload.addEventListener('progress', e => {
-      if (e.lengthComputable) showProgress(Math.round((e.loaded / e.total) * 100));
-    });
-
-    xhr.onload = function() {
-      hideProgress();
-      btn.disabled = false;
-      try {
-        const res = JSON.parse(xhr.responseText);
-        if (res.ok) {
-          showStatus('success', '✅ تم إرسال الملف بنجاح إلى جروب الدعم!');
-          removeFile();
-          document.getElementById('clientName').value = '';
-          document.getElementById('clientNote').value = '';
-        } else {
-          showStatus('error', '❌ فشل الإرسال: ' + (res.description || 'خطأ غير معروف'));
-        }
-      } catch(e) { showStatus('error', '❌ خطأ في قراءة الاستجابة.'); }
-    };
-
-    xhr.onerror = function() {
-      hideProgress(); btn.disabled = false;
-      showStatus('error', '❌ فشل الاتصال. تحقق من الإنترنت والبوت Token.');
-    };
-
-    xhr.send(formData);
-  } catch(err) {
-    hideProgress(); btn.disabled = false;
-    showStatus('error', '❌ ' + err.message);
-  }
-}
+  xhr.send(fd);
+});
 
 // ── HELPERS ──
-function showProgress(pct) {
-  document.getElementById('progressWrap').classList.add('show');
-  document.getElementById('progressBar').style.width = pct + '%';
-  document.getElementById('progressPct').textContent = pct + '%';
+function showProg(pct) {
+  document.getElementById('prog').classList.add('show');
+  document.getElementById('progBar').style.width = pct + '%';
+  document.getElementById('progPct').textContent  = pct + '%';
 }
-function hideProgress() { document.getElementById('progressWrap').classList.remove('show'); }
+function hideProg()  { document.getElementById('prog').classList.remove('show'); }
+
+const ICO = {
+  ok:   '<polyline points="20 6 9 17 4 12"/>',
+  err:  '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
+  warn: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+};
 
 function showStatus(type, msg) {
   const box = document.getElementById('statusBox');
-  const icon = document.getElementById('statusIcon');
-  const text = document.getElementById('statusText');
   box.className = 'status show ' + type;
-  text.textContent = msg;
-  const icons = {
-    success: '<polyline points="20 6 9 17 4 12"/>',
-    error: '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
-    warning: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
-  };
-  icon.innerHTML = icons[type] || '';
+  document.getElementById('statusIco').innerHTML = ICO[type] || '';
+  document.getElementById('statusTxt').textContent = msg;
 }
-function hideStatus() {
-  document.getElementById('statusBox').className = 'status';
-}
-
-// ── BOOT ──
-init();
+function hideStatus() { document.getElementById('statusBox').className = 'status'; }
 </script>
 </body>
 </html>
